@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Power Hour - YouTube Playlist Player</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="title">🔥 Power Hour</h1>
+            <p class="subtitle">60 seconds per video. Power up your playlist!</p>
+        </header>
+
+        <!-- Playlist Input Section -->
+        <section class="input-section">
+            <div class="input-group">
+                <input 
+                    type="text" 
+                    id="playlistUrl" 
+                    class="playlist-input" 
+                    placeholder="Paste your YouTube playlist URL here..."
+                    aria-label="YouTube Playlist URL"
+                >
+                <button id="loadBtn" class="btn btn-primary">Load Playlist</button>
+            </div>
+            <div id="errorMessage" class="error-message"></div>
+            <div id="successMessage" class="success-message"></div>
+        </section>
+
+        <!-- Player Section -->
+        <section id="playerSection" class="player-section hidden">
+            <!-- YouTube Player Container -->
+            <div class="player-container">
+                <div id="youtubePlayer" class="youtube-player"></div>
+            </div>
+
+            <!-- Power Minute Notification -->
+            <div id="powerMinuteNotification" class="power-minute-notification hidden">
+                <div class="notification-content">
+                    <p class="notification-text">⚡ POWER MINUTE! ⚡</p>
+                </div>
+            </div>
+
+            <!-- Info and Controls -->
+            <div class="player-info">
+                <div class="video-info">
+                    <h2 id="currentVideoTitle" class="video-title">Loading...</h2>
+                    <p id="playlistProgress" class="playlist-progress">Video 0 of 0</p>
+                </div>
+
+                <!-- Timer Section -->
+                <div class="timer-section">
+                    <div class="timer-display">
+                        <svg class="progress-ring" width="120" height="120">
+                            <circle
+                                class="progress-ring-circle"
+                                stroke="currentColor"
+                                stroke-width="4"
+                                fill="transparent"
+                                r="54"
+                                cx="60"
+                                cy="60"
+                            />
+                        </svg>
+                        <div class="timer-text">
+                            <span id="timerSeconds" class="timer-value">60</span>
+                            <span class="timer-label">sec</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Control Buttons -->
+                <div class="controls">
+                    <button id="playBtn" class="btn btn-control" aria-label="Play">
+                        <span class="icon">▶</span>
+                        <span class="label">Play</span>
+                    </button>
+                    <button id="pauseBtn" class="btn btn-control" aria-label="Pause">
+                        <span class="icon">⏸</span>
+                        <span class="label">Pause</span>
+                    </button>
+                    <button id="skipBtn" class="btn btn-control" aria-label="Skip">
+                        <span class="icon">⏭</span>
+                        <span class="label">Skip</span>
+                    </button>
+                    <button id="restartBtn" class="btn btn-control" aria-label="Restart">
+                        <span class="icon">🔄</span>
+                        <span class="label">Restart</span>
+                    </button>
+                    <button id="shuffleBtn" class="btn btn-control" aria-label="Shuffle">
+                        <span class="icon">🔀</span>
+                        <span class="label">Shuffle</span>
+                    </button>
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="progress-bar-container">
+                    <div class="progress-bar-label">
+                        <span>Playlist Progress</span>
+                        <span id="progressPercent">0%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div id="progressBarFill" class="progress-bar-fill"></div>
+                    </div>
+                </div>
+
+                <!-- Playlist Table -->
+                <div class="playlist-table-container">
+                    <h3>Upcoming Videos</h3>
+                    <table id="playlistTable" class="playlist-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Title</th>
+                                <th>Duration</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="playlistTableBody">
+                            <!-- Populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Initial State Message -->
+        <section id="initialState" class="initial-state">
+            <div class="welcome-card">
+                <h2>Welcome to Power Hour!</h2>
+                <p>Get ready to power up your workout or study session.</p>
+                <ol class="instructions">
+                    <li>Find or create a YouTube playlist</li>
+                    <li>Paste the playlist URL above</li>
+                    <li>Click "Load Playlist"</li>
+                    <li>Hit play and get energized!</li>
+                </ol>
+                <p class="note">💡 <strong>Tip:</strong> Each video will play for exactly 60 seconds, then automatically move to the next one. You'll get a notification at the end of each minute!</p>
+            </div>
+        </section>
+    </div>
+
+    <!-- Audio element for power minute chime -->
+    <audio id="powerMinuteAudio" preload="auto">
+        <source src="assets/sounds/power-minute.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Scripts -->
+    <script src="https://www.youtube.com/iframe_api"></script>
+    <script src="js/timer.js"></script>
+    <script src="js/youtube-api.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
